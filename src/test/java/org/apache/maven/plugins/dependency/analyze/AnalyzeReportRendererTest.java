@@ -86,6 +86,9 @@ class AnalyzeReportRendererTest {
         assertThat(written.getAllValues())
                 .contains(
                         "report.analyze.AmbiguousUsedClasses",
+                        "report.analyze.column.usedClass",
+                        "report.analyze.column.candidateArtifacts",
+                        "report.analyze.column.selectedArtifact",
                         "com.example.Service",
                         "com.example:api:jar:1.0, com.example:api:jar:shaded:1.0",
                         "com.example:api:jar:shaded:1.0")
@@ -108,7 +111,7 @@ class AnalyzeReportRendererTest {
         ArgumentCaptor<String> written = ArgumentCaptor.forClass(String.class);
         verify(sink, atLeastOnce()).text(written.capture());
         assertThat(written.getAllValues())
-                .contains("report.analyze.UnmappedUsedClasses", "com.missing.Gone")
+                .contains("report.analyze.UnmappedUsedClasses", "report.analyze.column.usedClass", "com.missing.Gone")
                 .doesNotContain("report.analyze.noDependencyProblems");
     }
 

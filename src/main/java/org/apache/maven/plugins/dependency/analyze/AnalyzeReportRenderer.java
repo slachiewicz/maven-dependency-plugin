@@ -116,7 +116,7 @@ public class AnalyzeReportRenderer extends AbstractMavenReportRenderer {
         if (!unmappedClasses.isEmpty()) {
             startSection(getI18nString("UnmappedUsedClasses"));
             startTable();
-            tableHeader(new String[] {"Used class"});
+            tableHeader(new String[] {getI18nString("column.usedClass")});
             for (String className : unmappedClasses) {
                 tableRow(new String[] {className});
             }
@@ -135,7 +135,11 @@ public class AnalyzeReportRenderer extends AbstractMavenReportRenderer {
     private void renderAmbiguousClassesTable(
             Set<String> ambiguousClasses, Map<String, Set<Artifact>> candidates, Map<String, Artifact> selected) {
         startTable();
-        tableHeader(new String[] {"Used class", "Candidate artifacts", "Selected artifact"});
+        tableHeader(new String[] {
+            getI18nString("column.usedClass"),
+            getI18nString("column.candidateArtifacts"),
+            getI18nString("column.selectedArtifact")
+        });
 
         for (String className : ambiguousClasses) {
             StringBuilder candidateList = new StringBuilder();

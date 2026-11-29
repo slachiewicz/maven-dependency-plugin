@@ -75,6 +75,9 @@ public abstract class AbstractAnalyzeMojo extends AbstractMojo {
      * Output used dependencies. Under the used undeclared and non-test scoped warnings, also list each dependency
      * class involved and the project classes that use it. Since 3.12.0, also list the used classes that more than one
      * dependency contains, with the dependency the analysis selected, and the used classes that no dependency contains.
+     * Classes of the JDK are left out of that last list, as far as the JDK running Maven has them: a class that only
+     * the JDK the project is compiled for provides, such as <code>javax.xml.bind.DatatypeConverter</code> for a Java 8
+     * project analyzed on Java 11 or later, is listed there although nothing is missing.
      */
     @Parameter(property = "verbose", defaultValue = "false")
     private boolean verbose;
