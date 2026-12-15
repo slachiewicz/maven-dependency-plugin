@@ -45,7 +45,7 @@ import org.eclipse.aether.artifact.ArtifactProperties;
  * the sum over all its dependencies.
  */
 final class DependencySizes {
-    private static final String[] UNITS = {"B", "kB", "MB", "GB"};
+    private static final String[] UNITS = {"B", "kB", "MB", "GB", "TB", "PB", "EB"};
 
     private DependencySizes() {}
 
